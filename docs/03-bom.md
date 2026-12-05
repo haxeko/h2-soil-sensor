@@ -18,7 +18,7 @@ API JLCPCB/LCSC tháng 11/2026; đơn giá là giá LCSC ở số lượng 10.
 | 5 | C6, C13 | 2 | 10nF | C_0603_1608Metric | CL10B103KB8NNNC | Samsung | [C1589](https://www.lcsc.com/product-detail/C1589.html) | Extended | 0.0074 | C6 lọc VBAT_ADC; C13 lọc SOIL_ADC |
 | 6 | C7, C14 | 2 | 1uF | C_0603_1608Metric | CL10A105KB8NNNC | Samsung | [C15849](https://www.lcsc.com/product-detail/C15849.html) | Basic | 0.0112 | Tụ VSENS, cố ý nhỏ để hạn dòng nạp |
 | 7 | D2 | 1 | RED | LED_0603_1608Metric | KT-0603R | Hubei KENTO | [C2286](https://www.lcsc.com/product-detail/C2286.html) | Basic | 0.0077 | LED trạng thái |
-| 8 | D3 | 1 | ESD 3.3V | D_SOD-523 | ESD5Z3.3T1G | onsemi | [C61148](https://www.lcsc.com/product-detail/C61148.html) | Extended | 0.0372 | TVS một chiều cho dây AOUT (vạch = cực âm ở pad dưới). Thay thế: LRC LESD5Z3.3T1G (C136161), ESD5Z3.3C hai chiều (C502551) |
+| 8 | D3 | 1 | ESD5Z3.3T1G | D_SOD-523 | ESD5Z3.3T1G | onsemi | [C61148](https://www.lcsc.com/product-detail/C61148.html) | Extended | 0.0372 | TVS một chiều cho dây AOUT (vạch = cực âm ở pad dưới). Thay thế: LRC LESD5Z3.3T1G (C136161), ESD5Z3.3C hai chiều (C502551) |
 | 9 | L1 | 1 | 2.2uH | L_1008_2520Metric | TFM252012ALMA2R2MTAA | TDK | [C404804](https://www.lcsc.com/product-detail/C404804.html) | Extended | 0.3924 | Thay thế: Murata DFE252012F-2R2M=P2 (C576403) |
 | 10 | Q1 | 1 | AO3415A | SOT-23 | AO3415A | AOS | [C133233](https://www.lcsc.com/product-detail/C133233.html) | Extended | 0.0985 | Chống ngược cực. Thay thế: DMG2305UX-7 (C150470) |
 | 11 | Q2, Q4 | 2 | AO3401A | SOT-23 | AO3401A | AOS | [C15127](https://www.lcsc.com/product-detail/C15127.html) | Basic | 0.0813 | Công tắc cầu chia pin / VSENS |
