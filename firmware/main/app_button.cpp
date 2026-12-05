@@ -4,6 +4,8 @@
 #include "board.h"
 #include "button_gpio.h"
 #include "esp_log.h"
+#include "esp_sleep.h"
+#include "soc/soc_caps.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "iot_button.h"
@@ -67,6 +69,17 @@ static void on_release(void *btn, void *data)
     }
 }
 
+#if CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP && SOC_PM_SUPPORT_EXT1_WAKEUP
+/* espressif/button 4.2.x: with peripherals powered down in light sleep the button wakes the chip
+ * through ext1. After every press exit_power_save() calls esp_sleep_disable_ext1_wakeup_io(), but
+ * enter_power_save() only re-enables the GPIO wake-up, which does not work in that sleep mode, so
+ * only the FIRST press after boot was seen. Re-arm the ext1 source every time the driver idles. */
+static void rearm_button_wakeup(void *)
+{
+    esp_sleep_enable_ext1_wakeup_io(1ULL << BOARD_GPIO_BUTTON, ESP_EXT1_WAKEUP_ANY_LOW);
+}
+#endif
+
 esp_err_t app_button_init(void)
 {
     button_handle_t h = nullptr;
@@ -97,5 +110,10 @@ esp_err_t app_button_init(void)
     hold10.long_press.press_time = 10000;
     iot_button_register_cb(h, BUTTON_LONG_PRESS_START, &hold10, on_hold_10s, nullptr);
     iot_button_register_cb(h, BUTTON_PRESS_UP, nullptr, on_release, nullptr);
+#if CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP && SOC_PM_SUPPORT_EXT1_WAKEUP
+    button_power_save_config_t ps = {};
+    ps.enter_power_save_cb = rearm_button_wakeup;
+    iot_button_register_power_save_cb(&ps);
+#endif
     return ESP_OK;
 }
