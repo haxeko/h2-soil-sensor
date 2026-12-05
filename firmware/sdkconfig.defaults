@@ -59,3 +59,6 @@ CONFIG_ICD_ACTIVE_MODE_THRESHOLD_MS=1000
 
 # ---------------------------------------------------------------- logging (keep UART quiet in the field)
 CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# Basic Information: Haxeko / Soil Moisture Sensor / serial = MAC (main/device_info.cpp)
+CONFIG_CUSTOM_DEVICE_INSTANCE_INFO_PROVIDER=y

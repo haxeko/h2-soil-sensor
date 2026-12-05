@@ -5,8 +5,10 @@ if(NOT DEFINED ENV{ESP_MATTER_PATH})
     message(FATAL_ERROR "Please set ESP_MATTER_PATH to the path of esp-matter repo (source esp-matter/export.sh)")
 endif(NOT DEFINED ENV{ESP_MATTER_PATH})
 
-set(PROJECT_VER "1.0.0")
-set(PROJECT_VER_NUMBER 1)
+# Firmware version: PROJECT_VER is shown as SoftwareVersionString, PROJECT_VER_NUMBER is the Matter
+# SoftwareVersion (must increase for every OTA image). Number = major*10000 + minor*100 + patch.
+set(PROJECT_VER "3.1.0")
+set(PROJECT_VER_NUMBER 30100)
 
 set(ESP_MATTER_PATH $ENV{ESP_MATTER_PATH})
 set(MATTER_SDK_PATH ${ESP_MATTER_PATH}/connectedhomeip/connectedhomeip)

@@ -26,6 +26,7 @@
 
 #include "app_openthread_config.h"
 #include "battery.h"
+#include "device_info.h"
 #include "status_led.h"
 
 static const char *TAG = "app_matter";
@@ -151,6 +152,7 @@ static void add_power_source(node_t *node)
 
 esp_err_t app_matter_init(void)
 {
+    device_info_init();   /* vendor "Haxeko", product name, serial = MAC (before esp_matter::start) */
     node::config_t node_config;
     node_t *node = node::create(&node_config, app_attribute_update_cb, app_identification_cb);
     if (!node) {
