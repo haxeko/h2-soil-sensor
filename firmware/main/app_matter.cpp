@@ -279,6 +279,15 @@ void app_matter_publish(const sensor_readings_t *r, bool force)
                           RelativeHumidityMeasurement::Attributes::MeasuredValue::Id);
             }
         }
+    } else if (s_last_soil.valid || force) {
+        /* module missing / reading out of range: report "unknown" (null) instead of keeping the
+         * last value, once per transition (and on forced reports) */
+        ESP_LOGW(TAG, "soil reading invalid -> reporting null");
+        LOG_ON_CHIP_ERR(SoilMeasurement::SetSoilMoistureMeasuredValue(s_ep_soil, Nullable<uint8_t>()));
+        if (s_ep_soil_rh != kInvalidEp) {
+            LOG_ON_CHIP_ERR(RelativeHumidityMeasurement::SetMeasuredValue(s_ep_soil_rh, Nullable<uint16_t>()));
+        }
+        s_last_soil.valid = false;
     }
     if (r->vbat_valid) {
         int g = gate(s_last_vbat, r->vbat_mv, CONFIG_VBAT_REPORT_DELTA_MV, now, force);

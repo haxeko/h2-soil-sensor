@@ -88,6 +88,13 @@ void board_vbat_divider(bool on)
     }
 }
 
+void board_soil_input_discharge(void)
+{
+    pin_out(BOARD_GPIO_SOIL_ADC, 0);       /* R12 1k x C13 10nF = 10 us; 2 ms is ample */
+    esp_rom_delay_us(2000);
+    pin_hiz(BOARD_GPIO_SOIL_ADC);
+}
+
 void board_hold_power_pins(bool hold)
 {
     if (hold) {

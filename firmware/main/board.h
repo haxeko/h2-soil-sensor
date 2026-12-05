@@ -31,6 +31,13 @@ void board_vbat_divider(bool on);
 
 
 /**
+ * Discharge the soil input (C13, cable, D3) through R12 by briefly driving IO1 low, then release it.
+ * Call while VSENS is off: with no module plugged in the input then stays near 0 V instead of
+ * floating, so "module missing" is detected reliably.
+ */
+void board_soil_input_discharge(void);
+
+/**
  * Latch (or release) the current level of the power-control pins so that VSENS / the battery
  * divider keep their state while the CPU light-sleeps during the sensor settling time.
  */

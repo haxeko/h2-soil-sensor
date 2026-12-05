@@ -119,6 +119,7 @@ esp_err_t sensors_measure(sensor_readings_t *r)
     }
     esp_pm_lock_acquire(s_pm_lock);
 
+    board_soil_input_discharge();     /* empty connector must read ~0 V, not a floating level */
     board_sensor_power(true);
     int64_t t_on = esp_timer_get_time();
 
