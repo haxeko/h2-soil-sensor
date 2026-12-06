@@ -27,6 +27,7 @@
 #include "app_openthread_config.h"
 #include "battery.h"
 #include "device_info.h"
+#include "ota_guard.h"
 #include "status_led.h"
 
 static const char *TAG = "app_matter";
@@ -72,6 +73,11 @@ static void app_event_cb(const ChipDeviceEvent *event, intptr_t arg)
     case chip::DeviceLayer::DeviceEventType::kFailSafeTimerExpired:
         ESP_LOGW(TAG, "Commissioning failed (fail-safe expired)");
         status_led_set(LED_ERROR);
+        break;
+    case chip::DeviceLayer::DeviceEventType::kThreadConnectivityChange:
+        if (event->ThreadConnectivityChange.Result == chip::DeviceLayer::kConnectivity_Established) {
+            ota_guard_thread_up();
+        }
         break;
     case chip::DeviceLayer::DeviceEventType::kFabricRemoved:
         ESP_LOGI(TAG, "Fabric removed");
@@ -225,6 +231,7 @@ esp_err_t app_matter_start(void)
         lock::ScopedChipStackLock lock(portMAX_DELAY);
         LOG_ON_CHIP_ERR(PowerSourceServer::Instance().SetEndpointList(kEpRoot, chip::Span<chip::EndpointId>(s_powered, n)));
     }
+    ota_guard_start(app_matter_is_commissioned());
     return ESP_OK;
 }
 

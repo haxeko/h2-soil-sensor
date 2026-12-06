@@ -206,3 +206,28 @@ TX power đặt bằng `otPlatRadioSetTransmitPower()` khi Thread khởi động
   chứng nhận”. Sản phẩm thật cần VID/PID riêng, DAC/PAI từ PAA và factory partition (dùng `esp-matter-mfg-tool`,
   phân vùng `fctry`/`esp_secure_cert` đã có sẵn trong `partitions.csv`).
 - OTA Requestor bật sẵn (`CONFIG_ENABLE_OTA_REQUESTOR`), 2 phân vùng OTA.
+
+## 6.10 Cập nhật OTA qua Matter và tự quay về bản cũ (từ 3.2.0)
+
+- **Build tạo sẵn file OTA chuẩn Matter**: `build/h2_soil_sensor-ota.bin` (`CONFIG_CHIP_OTA_IMAGE_BUILD=y`), header chứa
+  VID/PID, `PROJECT_VER_NUMBER` và `PROJECT_VER` từ `firmware/CMakeLists.txt`. Mỗi lần phát hành phải **tăng
+  `PROJECT_VER_NUMBER`** (quy ước major×10000 + minor×100 + patch), thiết bị chỉ nhận bản có số lớn hơn.
+- **Rollback** (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y`, `main/ota_guard.c`): ảnh mới khởi động ở trạng thái
+  *pending verify* và chỉ được xác nhận khi chạy ổn:
+  - thiết bị đã ghép nối: xác nhận khi Thread kết nối lại được; quá 10 phút không có Thread → khởi động lại và
+    bootloader quay về bản cũ;
+  - chưa ghép nối: xác nhận sau 30 s chạy ổn định;
+  - bị treo / reset trước khi xác nhận → bootloader tự quay về bản cũ.
+- **Lần đầu bật rollback phải nạp qua dây** file gộp (`*_merged_0x0.bin` tại 0x0) vì bootloader thay đổi.
+- **Ai gửi bản cập nhật**: Apple Home / Google Home chỉ cập nhật sản phẩm đã đăng ký trên DCL nên không dùng được với
+  VID thử nghiệm 0xFFF1. Dùng OTA Provider của Matter SDK trên Linux/Raspberry Pi cùng mạng Thread:
+  ```bash
+  # 1) chạy provider với file OTA
+  ./chip-ota-provider-app -f h2_soil_sensor_3.2.0.ota
+  # 2) ghép provider vào cùng fabric với chip-tool (node id 1 ví dụ), cấp quyền truy cập ACL cho thiết bị
+  ./chip-tool pairing onnetwork 1 20202021
+  ./chip-tool accesscontrol write acl '[{"fabricIndex":1,"privilege":5,"authMode":2,"subjects":[112233],"targets":null},{"fabricIndex":1,"privilege":3,"authMode":2,"subjects":null,"targets":null}]' 1 0
+  # 3) bảo thiết bị (node id 2) tải bản cập nhật từ provider
+  ./chip-tool otasoftwareupdaterequestor announce-otaprovider 1 0 0 0 2 0
+  ```
+  Theo dõi log thiết bị: tải xong sẽ tự khởi động lại sau 5 s, rồi in `ota_guard: new firmware confirmed`.

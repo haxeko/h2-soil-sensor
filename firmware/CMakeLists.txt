@@ -7,8 +7,8 @@ endif(NOT DEFINED ENV{ESP_MATTER_PATH})
 
 # Firmware version: PROJECT_VER is shown as SoftwareVersionString, PROJECT_VER_NUMBER is the Matter
 # SoftwareVersion (must increase for every OTA image). Number = major*10000 + minor*100 + patch.
-set(PROJECT_VER "3.1.1")
-set(PROJECT_VER_NUMBER 30101)
+set(PROJECT_VER "3.2.0")
+set(PROJECT_VER_NUMBER 30200)
 
 set(ESP_MATTER_PATH $ENV{ESP_MATTER_PATH})
 set(MATTER_SDK_PATH ${ESP_MATTER_PATH}/connectedhomeip/connectedhomeip)

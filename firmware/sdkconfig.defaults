@@ -62,3 +62,7 @@ CONFIG_LOG_DEFAULT_LEVEL_INFO=y
 
 # Basic Information: Haxeko / Soil Moisture Sensor / serial = MAC (main/device_info.cpp)
 CONFIG_CUSTOM_DEVICE_INSTANCE_INFO_PROVIDER=y
+
+# OTA: build the Matter .ota image (build_dir/*-ota.bin) and enable bootloader rollback (main/ota_guard.c)
+CONFIG_CHIP_OTA_IMAGE_BUILD=y
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
